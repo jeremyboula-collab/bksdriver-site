@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mentions légales · BKS DRIVER</title>
+<script>
+(function(){if(!/(^|\.)bksdriver\.fr$/.test(location.hostname))return;var n=0,vu={};
+function alerte(type,msg,ou){try{var k=type+msg+ou;if(vu[k]||n>=3)return;vu[k]=1;n++;
+var cle="bksErr"+k.length+msg.slice(0,40);try{if(sessionStorage.getItem(cle))return;sessionStorage.setItem(cle,"1")}catch(e){}
+var ua=navigator.userAgent,app=/iPhone|iPad/.test(ua)?"iPhone":/Android/.test(ua)?"Android":/Mac/.test(ua)?"Mac":/Windows/.test(ua)?"Windows":"autre";
+var nav=/CriOS|Chrome/.test(ua)?"Chrome":/FxiOS|Firefox/.test(ua)?"Firefox":/Instagram/.test(ua)?"Instagram":/FBAN|FBAV/.test(ua)?"Facebook":/Safari/.test(ua)?"Safari":"autre";
+fetch("https://ntfy.sh/bks-site-5c1e848034c0",{method:"POST",keepalive:true,body:"Page "+location.pathname+"\n"+type+" : "+String(msg).slice(0,300)+"\n"+ou+"\n"+app+", "+nav,headers:{"Title":"Site BKS, erreur chez un visiteur","Priority":"high","Tags":"warning"}}).catch(function(){})}catch(e){}}
+window.bksAlerte=alerte;
+window.addEventListener("error",function(e){if(e.target&&e.target!==window&&(e.target.src||e.target.href)){alerte("Fichier introuvable",e.target.src||e.target.href,"");return}alerte("Erreur",e.message||"inconnue",(e.filename||"").split("/").pop()+":"+(e.lineno||""))},true);
+window.addEventListener("unhandledrejection",function(e){alerte("Erreur",(e.reason&&(e.reason.message||e.reason))||"promesse rejetée","")});
+})();
+</script>
+
+<link rel="canonical" href="https://bksdriver.fr/mentions.html">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Bodoni;src:url(fonts/bodoni-500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Mont;src:url(fonts/mont-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Mont;src:url(fonts/mont-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--noir:#0B0B0C;--trait:#2A2A2D;--creme:#F3EEE5;--gris:#A3A09A;--or:#C9A96B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--noir);color:var(--creme);font:400 16px/1.65 Mont,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:40px clamp(20px,5vw,40px) 80px}
+a{color:var(--or)}
+.retour{display:inline-flex;align-items:center;min-height:44px;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;text-decoration:none}
+h1{font-family:Bodoni,Georgia,serif;font-weight:500;font-size:clamp(34px,6vw,48px);line-height:1.1;margin:24px 0 10px}
+h2{font-family:Bodoni,Georgia,serif;font-weight:500;font-size:26px;margin:44px 0 12px;padding-top:24px;border-top:1px solid var(--trait)}
+p,li{color:#D9D4CB;font-size:15px;margin-bottom:10px}
+ul{padding-left:20px}
+.maj{color:var(--gris);font-size:13px}
+.a-completer{display:inline-block;border:1px dashed var(--or);color:var(--or);padding:0 8px;font-size:13px}
+dl{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:8px 20px;font-size:15px}
+dt{color:var(--gris)}
+dd{color:#D9D4CB;overflow-wrap:anywhere}
+@media(max-width:560px){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <a class="retour" href="index.html">← Retour au site</a>
+ <h1>Mentions légales</h1>
+ <p class="maj">Dernière mise à jour : décembre 2026</p>
+
+ <h2>Éditeur du site</h2>
+ <dl>
+  <dt>Société</dt><dd>BKS DRIVER, société par actions simplifiée au capital de 500 €</dd>
+  <dt>Siège social</dt><dd>74 avenue du Maréchal Foch, 77500 Chelles</dd>
+  <dt>Immatriculation</dt><dd>RCS Meaux 992 521 989</dd>
+  <dt>TVA intracommunautaire</dt><dd>FR47992521989</dd>
+  <dt>Président</dt><dd>Jérémy Boula</dd>
+  <dt>Directeur de la publication</dt><dd>Jérémy Boula</dd>
+  <dt>Téléphone</dt><dd>06 24 41 71 22</dd>
+  <dt>Mail</dt><dd>bksdriver77@gmail.com</dd>
+ </dl>
+
+ <h2>Hébergement</h2>
+ <p>Le site est hébergé par OVH SAS, 2 rue Kellermann, 59100 Roubaix, France. Téléphone +33 9 72 10 10 07. Site <a href="https://www.ovhcloud.com">www.ovhcloud.com</a>.</p>
+
+ <h2>Activité</h2>
+ <p>BKS DRIVER est exploitant de voiture de transport avec chauffeur (VTC). Les courses sont réalisées uniquement sur réservation préalable. Les prix affichés sur le site sont des prix toutes taxes comprises, par véhicule et par trajet.</p>
+
+ <h2>Conditions de réservation</h2>
+ <ul>
+  <li><b>Prix.</b> Les prix sont fixés à la réservation, toutes taxes comprises, par véhicule et par trajet.</li>
+  <li><b>Attente.</b> Les 30 premières minutes d'attente sont offertes, ensuite 10 € par quart d'heure.</li>
+  <li><b>Nuit.</b> Un supplément de 10 € s'applique entre 22 h et 4 h.</li>
+  <li><b>Annulation.</b> Gratuite jusqu'à 24 heures avant la prise en charge. Certaines réservations demandent un acompte, indiqué à la confirmation, qui n'est pas remboursé en cas d'annulation. En cas d'absence sans prévenir, la course est due.</li>
+  <li><b>Paiement.</b> Carte bancaire à bord, espèces, virement ou Wero.</li>
+  <li><b>Facture.</b> Envoyée par mail après la course. Pour les entreprises, une facture mensuelle unique est possible.</li>
+ </ul>
+
+ <h2>Médiation de la consommation</h2>
+ <p>En cas de litige non résolu avec nous, vous pourrez recourir gratuitement à un médiateur de la consommation. Ses coordonnées seront indiquées ici très prochainement. En attendant, écrivez-nous à bksdriver77@gmail.com, nous vous répondons rapidement.</p>
+
+ <h2>Propriété intellectuelle</h2>
+ <p>Les textes, le logo et la présentation de ce site appartiennent à BKS DRIVER. Toute reproduction sans autorisation est interdite.</p>
+
+ <h2 id="donnees">Données personnelles</h2>
+ <p>Quand vous remplissez le formulaire de réservation, vous nous transmettez votre nom, votre téléphone, votre adresse mail, les adresses de votre trajet, et le cas échéant le nom de votre société et votre message.</p>
+ <ul>
+  <li><b>Pourquoi.</b> Pour organiser votre course, vous recontacter et établir votre facture. Ce traitement est nécessaire à la course que vous nous demandez.</li>
+  <li><b>Qui les reçoit.</b> Uniquement BKS DRIVER. Elles ne sont jamais vendues ni cédées.</li>
+  <li><b>Comment elles arrivent.</b> Votre demande nous est envoyée par WhatsApp ou par mail, selon le bouton que vous choisissez. Le site lui-même ne les enregistre pas. Ces services, WhatsApp de Meta et Gmail de Google, peuvent traiter les données en dehors de l'Union européenne, avec les garanties prévues par la loi.</li>
+  <li><b>Combien de temps.</b> Trois ans après notre dernier échange, sauf obligation légale de conservation plus longue, par exemple pour les factures.</li>
+ </ul>
+ <p>Vous pouvez demander à consulter, corriger ou supprimer vos données, ou vous opposer à leur utilisation, en écrivant à bksdriver77@gmail.com. Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir la CNIL sur cnil.fr.</p>
+
+ <h2>Cookies</h2>
+ <p>Ce site ne dépose aucun cookie publicitaire ni de mesure d'audience. Il garde seulement, dans votre navigateur, la langue que vous avez choisie.</p>
+</div>
+</body>
+</html>
