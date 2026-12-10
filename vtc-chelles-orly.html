@@ -12,7 +12,7 @@ var ua=navigator.userAgent,app=/iPhone|iPad/.test(ua)?"iPhone":/Android/.test(ua
 var nav=/CriOS|Chrome/.test(ua)?"Chrome":/FxiOS|Firefox/.test(ua)?"Firefox":/Instagram/.test(ua)?"Instagram":/FBAN|FBAV/.test(ua)?"Facebook":/Safari/.test(ua)?"Safari":"autre";
 fetch("https://ntfy.sh/bks-site-5c1e848034c0",{method:"POST",keepalive:true,body:"Page "+location.pathname+"\n"+type+" : "+String(msg).slice(0,300)+"\n"+ou+"\n"+app+", "+nav,headers:{"Title":"Site BKS, erreur chez un visiteur","Priority":"high","Tags":"warning"}}).catch(function(){})}catch(e){}}
 window.bksAlerte=alerte;
-window.addEventListener("error",function(e){if(e.target&&e.target!==window&&(e.target.src||e.target.href)){alerte("Fichier introuvable",e.target.src||e.target.href,"");return}alerte("Erreur",e.message||"inconnue",(e.filename||"").split("/").pop()+":"+(e.lineno||""))},true);
+window.addEventListener("error",function(e){if(e.target&&e.target!==window&&(e.target.src||e.target.href)){var u=e.target.src||e.target.href;if(navigator.webdriver||!navigator.onLine)return;fetch(u,{method:"HEAD",cache:"no-store"}).then(function(r){if(r.status>=400)alerte("Fichier introuvable",u+" (code "+r.status+")","")}).catch(function(){});return}alerte("Erreur",e.message||"inconnue",(e.filename||"").split("/").pop()+":"+(e.lineno||""))},true);
 window.addEventListener("unhandledrejection",function(e){alerte("Erreur",(e.reason&&(e.reason.message||e.reason))||"promesse rejetée","")});
 })();
 </script>

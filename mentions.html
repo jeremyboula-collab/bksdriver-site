@@ -12,7 +12,7 @@ var ua=navigator.userAgent,app=/iPhone|iPad/.test(ua)?"iPhone":/Android/.test(ua
 var nav=/CriOS|Chrome/.test(ua)?"Chrome":/FxiOS|Firefox/.test(ua)?"Firefox":/Instagram/.test(ua)?"Instagram":/FBAN|FBAV/.test(ua)?"Facebook":/Safari/.test(ua)?"Safari":"autre";
 fetch("https://ntfy.sh/bks-site-5c1e848034c0",{method:"POST",keepalive:true,body:"Page "+location.pathname+"\n"+type+" : "+String(msg).slice(0,300)+"\n"+ou+"\n"+app+", "+nav,headers:{"Title":"Site BKS, erreur chez un visiteur","Priority":"high","Tags":"warning"}}).catch(function(){})}catch(e){}}
 window.bksAlerte=alerte;
-window.addEventListener("error",function(e){if(e.target&&e.target!==window&&(e.target.src||e.target.href)){alerte("Fichier introuvable",e.target.src||e.target.href,"");return}alerte("Erreur",e.message||"inconnue",(e.filename||"").split("/").pop()+":"+(e.lineno||""))},true);
+window.addEventListener("error",function(e){if(e.target&&e.target!==window&&(e.target.src||e.target.href)){var u=e.target.src||e.target.href;if(navigator.webdriver||!navigator.onLine)return;fetch(u,{method:"HEAD",cache:"no-store"}).then(function(r){if(r.status>=400)alerte("Fichier introuvable",u+" (code "+r.status+")","")}).catch(function(){});return}alerte("Erreur",e.message||"inconnue",(e.filename||"").split("/").pop()+":"+(e.lineno||""))},true);
 window.addEventListener("unhandledrejection",function(e){alerte("Erreur",(e.reason&&(e.reason.message||e.reason))||"promesse rejetée","")});
 })();
 </script>
@@ -61,7 +61,7 @@ dd{color:#D9D4CB;overflow-wrap:anywhere}
  </dl>
 
  <h2>Hébergement</h2>
- <p>Le site est hébergé par OVH SAS, 2 rue Kellermann, 59100 Roubaix, France. Téléphone +33 9 72 10 10 07. Site <a href="https://www.ovhcloud.com">www.ovhcloud.com</a>.</p>
+ <p>Le site est hébergé par GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Téléphone +1 877 448 4820. Site <a href="https://pages.github.com">pages.github.com</a>. Le nom de domaine est géré par OVH SAS, 2 rue Kellermann, 59100 Roubaix, France.</p>
 
  <h2>Activité</h2>
  <p>BKS DRIVER est exploitant de voiture de transport avec chauffeur (VTC). Les courses sont réalisées uniquement sur réservation préalable. Les prix affichés sur le site sont des prix toutes taxes comprises, par véhicule et par trajet.</p>
