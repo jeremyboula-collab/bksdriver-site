@@ -49,5 +49,15 @@ window.addEventListener("unhandledrejection",function(e){alerte("Erreur",(e.reas
  <section class="fin"><h2>Book your transfer.</h2><p>Message us on WhatsApp or call +33 6 24 41 71 22. We reply in English.</p><div class="act"><a class="btn btn-or" href="https://wa.me/33624417122?text=Hello%2C%20I%20would%20like%20to%20book%20a%20private%20transfer%20for%20Disneyland%20Paris.%20Date%2C%20time%2C%20airport%20and%20number%20of%20passengers%3A%20" target="_blank" rel="noopener">Book on WhatsApp</a><a class="btn btn-l" href="../index.html">Main website</a></div></section>
 </main>
 <footer><div class="wrap"><span>© 2026 BKS DRIVER · Private driver based in Chelles, near Disneyland Paris</span><a href="../mentions.html">Legal notice (French)</a></div></footer>
+<script>
+/* Compteur de visites GoatCounter, sans cookie. Seul le nom du bouton est compté, jamais le contenu d'une demande. */
+(function(){
+function compte(n){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:n,title:n,event:true})}catch(e){}}
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||a.id==="recap-lien")return;var h=a.getAttribute("href");
+if(/^https:\/\/wa\.me\//.test(h))compte("clic-whatsapp");else if(/^tel:/.test(h))compte("clic-appeler");else if(/^mailto:/.test(h))compte("clic-mail");else if(/#reserver$/.test(h))compte("clic-reserver")},true);
+var dernier;document.addEventListener("submit",function(e){if(e.target.id==="form-resa"&&window.bksTxt&&window.bksTxt!==dernier){dernier=window.bksTxt;compte("demande-envoyee")}});
+})();
+</script>
+<script data-goatcounter="https://bksdriver.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

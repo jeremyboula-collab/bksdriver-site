@@ -43,5 +43,15 @@ window.addEventListener("unhandledrejection",function(e){alerte("Erreur",(e.reas
 </main>
 <footer><div class="wrap"><span>© 2026 BKS DRIVER · Chauffeur privé VTC à Chelles</span><a href="mentions.html">Mentions légales</a></div></footer>
 <script>document.querySelectorAll("[data-trajet]").forEach(a=>a.addEventListener("click",()=>{try{localStorage.setItem("bks-trajet",a.dataset.trajet)}catch(e){}}))</script>
+<script>
+/* Compteur de visites GoatCounter, sans cookie. Seul le nom du bouton est compté, jamais le contenu d'une demande. */
+(function(){
+function compte(n){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:n,title:n,event:true})}catch(e){}}
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||a.id==="recap-lien")return;var h=a.getAttribute("href");
+if(/^https:\/\/wa\.me\//.test(h))compte("clic-whatsapp");else if(/^tel:/.test(h))compte("clic-appeler");else if(/^mailto:/.test(h))compte("clic-mail");else if(/#reserver$/.test(h))compte("clic-reserver")},true);
+var dernier;document.addEventListener("submit",function(e){if(e.target.id==="form-resa"&&window.bksTxt&&window.bksTxt!==dernier){dernier=window.bksTxt;compte("demande-envoyee")}});
+})();
+</script>
+<script data-goatcounter="https://bksdriver.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
