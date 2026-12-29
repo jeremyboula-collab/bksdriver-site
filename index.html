@@ -249,6 +249,7 @@ footer{border-top:1px solid var(--trait);padding:60px 0 calc(40px + env(safe-are
 /* animations */
 .apparait{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
 .apparait.vu{opacity:1;transform:none}
+.q.ferme summary::after{transform:none}.plus-details.ferme summary::after{content:"+"}
 @media (prefers-reduced-motion:reduce){.apparait{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 /* tablette */
 @media (max-width:980px){
@@ -1129,6 +1130,36 @@ window.addEventListener("touchcancel",function(){doigt=false;dernier=performance
  function go(){var sel=document.getElementById("trajet"),ok=false;for(var i=0;i<sel.options.length;i++)if(sel.options[i].value===v){ok=true;break}
   if(window.bksVaForm)window.bksVaForm(ok?v:"Autre trajet",ok?null:v+" : ")}
  l.addEventListener("click",go);l.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}});});})();
+</script>
+<script>
+/* Animations douces : les réponses se déplient, le champ oublié secoue la tête. Coupées si l'appareil demande moins d'animations. */
+(function(){
+var calme=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)");
+if(!Element.prototype.animate)return;
+document.querySelectorAll("details").forEach(function(d){
+ var s=d.querySelector("summary"),anim=null,but=d.open;if(!s)return;
+ s.addEventListener("click",function(e){
+  if(calme&&calme.matches)return;
+  e.preventDefault();
+  var h0=d.offsetHeight;but=anim?!but:!d.open;
+  if(anim){anim.onfinish=null;anim.cancel();anim=null}
+  d.classList.toggle("ferme",!but);
+  if(but)d.open=true;
+  var st=getComputedStyle(d),bord=parseFloat(st.borderTopWidth)+parseFloat(st.borderBottomWidth)+parseFloat(st.paddingTop)+parseFloat(st.paddingBottom);
+  var h1=but?d.offsetHeight:s.offsetHeight+bord;
+  d.style.overflow="hidden";
+  anim=d.animate([{height:h0+"px"},{height:h1+"px"}],{duration:Math.min(420,240+Math.abs(h1-h0)*.4),easing:"cubic-bezier(.2,.8,.2,1)"});
+  anim.onfinish=function(){d.open=but;d.classList.remove("ferme");d.style.overflow="";anim=null};
+ });
+});
+var f=document.getElementById("form-resa");
+function secoue(){setTimeout(function(){
+ if(calme&&calme.matches)return;
+ f.querySelectorAll(".err").forEach(function(x){if(!x.offsetParent)return;var c=x.closest(".champ")||x;
+  c.animate([0,-8,8,-6,6,-3,3,0].map(function(v){return{transform:"translateX("+v+"px)"}}),{duration:450,delay:180,easing:"ease-out"})})},0)}
+if(f){f.addEventListener("submit",secoue);f.addEventListener("click",function(e){if(e.target.closest("[data-suite]"))secoue()});
+ var pr=document.getElementById("progres");if(pr)pr.addEventListener("click",secoue)}
+})();
 </script>
 <script>
 /* Compteur de visites GoatCounter, sans cookie. Seul le nom du bouton est compté, jamais le contenu d'une demande. */
